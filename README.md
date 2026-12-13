@@ -221,17 +221,10 @@ o histórico do estacionamento.
 - **tolerancia_min**: no máximo 60.
 - Id de vaga, cliente ou tarifa que não existe devolve **400** com a mensagem `"Tarifa com id 99 não existe."`.
 
-## Prints do DBeaver
+## Acessando o banco
 
-Conexão: host `127.0.0.1`, porta `3306`, banco `estacionamento_db`, usuário `estacionamento_user`.
-
-Tabelas criadas:
-
-![Tabelas no DBeaver](docs/dbeaver-tabelas.png)
-
-Diagrama gerado pelo DBeaver (View Diagram):
-
-![Diagrama no DBeaver](docs/dbeaver-diagrama.png)
+Para ver as tabelas em um cliente como o DBeaver, use: host `127.0.0.1`, porta `3306`,
+banco `estacionamento_db`, usuário `estacionamento_user` e a senha que está no `.env`.
 
 ## Endpoints
 
