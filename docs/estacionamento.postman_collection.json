@@ -1,0 +1,219 @@
+{
+  "info": {
+    "name": "Estacionamento API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Listar veiculos",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/",
+          "host": [
+            "{{base_url}}/api/veiculos/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar so no patio",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/?no_patio=true",
+          "host": [
+            "{{base_url}}/api/veiculos/?no_patio=true"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Listar por tipo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/?tipo=moto",
+          "host": [
+            "{{base_url}}/api/veiculos/?tipo=moto"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Criar veiculo",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/",
+          "host": [
+            "{{base_url}}/api/veiculos/"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol\",\n  \"cor\": \"Prata\",\n  \"tipo\": \"carro\",\n  \"valor_hora\": \"5.00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Criar veiculo invalido (400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/",
+          "host": [
+            "{{base_url}}/api/veiculos/"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"12\",\n  \"modelo\": \"G\",\n  \"cor\": \"Azul\",\n  \"valor_hora\": \"0\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Detalhar veiculo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/1/",
+          "host": [
+            "{{base_url}}/api/veiculos/1/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Detalhar inexistente (404)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/999/",
+          "host": [
+            "{{base_url}}/api/veiculos/999/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Substituir veiculo (PUT)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/1/",
+          "host": [
+            "{{base_url}}/api/veiculos/1/"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol G5\",\n  \"cor\": \"Preto\",\n  \"tipo\": \"carro\",\n  \"valor_hora\": \"6.00\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Alterar cor (PATCH)",
+      "request": {
+        "method": "PATCH",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/1/",
+          "host": [
+            "{{base_url}}/api/veiculos/1/"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"cor\": \"Branco\"\n}"
+        }
+      }
+    },
+    {
+      "name": "Registrar saida",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/1/registrar_saida/",
+          "host": [
+            "{{base_url}}/api/veiculos/1/registrar_saida/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Resumo",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/resumo/",
+          "host": [
+            "{{base_url}}/api/veiculos/resumo/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Resumo com POST (405)",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/resumo/",
+          "host": [
+            "{{base_url}}/api/veiculos/resumo/"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Remover veiculo",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/api/veiculos/1/",
+          "host": [
+            "{{base_url}}/api/veiculos/1/"
+          ]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000"
+    }
+  ]
+}
