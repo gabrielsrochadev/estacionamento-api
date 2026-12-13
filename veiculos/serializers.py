@@ -23,11 +23,10 @@ class ClienteSerializer(serializers.ModelSerializer):
         read_only_fields = ["id"]
 
     def validate_cpf(self, value):
-        # guarda so os numeros, ex: 123.456.789-00 vira 12345678900
-        cpf = re.sub(r"\D", "", value)
-        if len(cpf) != 11:
-            raise serializers.ValidationError("O CPF precisa ter 11 dígitos.")
-        return cpf
+        # o cpf e guardado so com os numeros, sem ponto e traco
+        if not value.isdigit() or len(value) != 11:
+            raise serializers.ValidationError("O CPF precisa ter 11 dígitos, só números.")
+        return value
 
     def validate_nome(self, value):
         if len(value.strip()) < 3:
