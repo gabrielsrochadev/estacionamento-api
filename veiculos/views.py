@@ -1,9 +1,10 @@
 import math
 from decimal import Decimal
 
+from django.db.models import Sum
 from django.utils import timezone
 from rest_framework import status, viewsets
-from rest_framework.decorators import action
+from rest_framework.decorators import action, api_view
 from rest_framework.response import Response
 
 from .models import Veiculo
@@ -52,3 +53,23 @@ class VeiculoViewSet(viewsets.ModelViewSet):
 
         serializer = self.get_serializer(veiculo)
         return Response(serializer.data, status=status.HTTP_200_OK)
+
+
+@api_view(["GET"])
+def resumo(request):
+    total = Veiculo.objects.count()
+    no_patio = Veiculo.objects.filter(no_patio=True).count()
+    faturamento = Veiculo.objects.aggregate(total=Sum("valor_pago"))["total"] or 0
+
+    por_tipo = {}
+    for tipo, nome in Veiculo.TIPO_CHOICES:
+        por_tipo[tipo] = Veiculo.objects.filter(tipo=tipo, no_patio=True).count()
+
+    dados = {
+        "total_veiculos": total,
+        "no_patio": no_patio,
+        "ja_sairam": total - no_patio,
+        "no_patio_por_tipo": por_tipo,
+        "faturamento_total": faturamento,
+    }
+    return Response(dados)
