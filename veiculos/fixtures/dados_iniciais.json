@@ -1,0 +1,14 @@
+[
+  {"model": "veiculos.tarifa", "pk": 1, "fields": {"tipo_veiculo": "carro", "valor_hora": "8.00", "tolerancia_min": 15, "ativa": true}},
+  {"model": "veiculos.tarifa", "pk": 2, "fields": {"tipo_veiculo": "moto", "valor_hora": "4.00", "tolerancia_min": 15, "ativa": true}},
+  {"model": "veiculos.tarifa", "pk": 3, "fields": {"tipo_veiculo": "caminhonete", "valor_hora": "12.00", "tolerancia_min": 10, "ativa": true}},
+
+  {"model": "veiculos.vaga", "pk": 1, "fields": {"numero": "A01", "setor": "A", "tipo": "comum", "ocupada": false}},
+  {"model": "veiculos.vaga", "pk": 2, "fields": {"numero": "A02", "setor": "A", "tipo": "comum", "ocupada": false}},
+  {"model": "veiculos.vaga", "pk": 3, "fields": {"numero": "A03", "setor": "A", "tipo": "preferencial", "ocupada": false}},
+  {"model": "veiculos.vaga", "pk": 4, "fields": {"numero": "B01", "setor": "B", "tipo": "coberta", "ocupada": false}},
+  {"model": "veiculos.vaga", "pk": 5, "fields": {"numero": "B02", "setor": "B", "tipo": "coberta", "ocupada": false}},
+
+  {"model": "veiculos.cliente", "pk": 1, "fields": {"nome": "Maria Souza", "cpf": "12345678901", "telefone": "99991234567", "mensalista": true}},
+  {"model": "veiculos.cliente", "pk": 2, "fields": {"nome": "Joao Pereira", "cpf": "98765432100", "telefone": "99998765432", "mensalista": false}}
+]
