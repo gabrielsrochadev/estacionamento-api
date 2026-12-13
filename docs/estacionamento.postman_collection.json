@@ -1,213 +1,495 @@
 {
   "info": {
-    "name": "Estacionamento API",
+    "name": "Estacionamento API - Entrega 2",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
     {
-      "name": "Listar veiculos",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/",
-          "host": [
-            "{{base_url}}/api/veiculos/"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Listar so no patio",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/?no_patio=true",
-          "host": [
-            "{{base_url}}/api/veiculos/?no_patio=true"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Listar por tipo",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/?tipo=moto",
-          "host": [
-            "{{base_url}}/api/veiculos/?tipo=moto"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Criar veiculo",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+      "name": "Tarifas",
+      "item": [
+        {
+          "name": "Listar tarifas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/tarifas/",
+              "host": [
+                "{{base_url}}/api/tarifas/"
+              ]
+            }
           }
-        ],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/",
-          "host": [
-            "{{base_url}}/api/veiculos/"
-          ]
         },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol\",\n  \"cor\": \"Prata\",\n  \"tipo\": \"carro\",\n  \"valor_hora\": \"5.00\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Criar veiculo invalido (400)",
-      "request": {
-        "method": "POST",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+        {
+          "name": "Criar tarifa",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tarifas/",
+              "host": [
+                "{{base_url}}/api/tarifas/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tipo_veiculo\": \"carro\",\n  \"valor_hora\": \"8.00\",\n  \"tolerancia_min\": 15,\n  \"ativa\": true\n}"
+            }
           }
-        ],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/",
-          "host": [
-            "{{base_url}}/api/veiculos/"
-          ]
         },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"placa\": \"12\",\n  \"modelo\": \"G\",\n  \"cor\": \"Azul\",\n  \"valor_hora\": \"0\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Detalhar veiculo",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/1/",
-          "host": [
-            "{{base_url}}/api/veiculos/1/"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Detalhar inexistente (404)",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/999/",
-          "host": [
-            "{{base_url}}/api/veiculos/999/"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Substituir veiculo (PUT)",
-      "request": {
-        "method": "PUT",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+        {
+          "name": "Alterar valor (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tarifas/1/",
+              "host": [
+                "{{base_url}}/api/tarifas/1/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"valor_hora\": \"9.00\"\n}"
+            }
           }
-        ],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/1/",
-          "host": [
-            "{{base_url}}/api/veiculos/1/"
-          ]
         },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol G5\",\n  \"cor\": \"Preto\",\n  \"tipo\": \"carro\",\n  \"valor_hora\": \"6.00\"\n}"
-        }
-      }
-    },
-    {
-      "name": "Alterar cor (PATCH)",
-      "request": {
-        "method": "PATCH",
-        "header": [
-          {
-            "key": "Content-Type",
-            "value": "application/json"
+        {
+          "name": "Apagar tarifa em uso (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/tarifas/1/",
+              "host": [
+                "{{base_url}}/api/tarifas/1/"
+              ]
+            }
           }
-        ],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/1/",
-          "host": [
-            "{{base_url}}/api/veiculos/1/"
-          ]
+        }
+      ]
+    },
+    {
+      "name": "Vagas",
+      "item": [
+        {
+          "name": "Listar vagas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vagas/",
+              "host": [
+                "{{base_url}}/api/vagas/"
+              ]
+            }
+          }
         },
-        "body": {
-          "mode": "raw",
-          "raw": "{\n  \"cor\": \"Branco\"\n}"
+        {
+          "name": "Listar vagas livres",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vagas/?ocupada=false",
+              "host": [
+                "{{base_url}}/api/vagas/?ocupada=false"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar vaga",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/vagas/",
+              "host": [
+                "{{base_url}}/api/vagas/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"C01\",\n  \"setor\": \"C\",\n  \"tipo\": \"comum\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Apagar vaga ocupada (409)",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/vagas/1/",
+              "host": [
+                "{{base_url}}/api/vagas/1/"
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "Registrar saida",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/1/registrar_saida/",
-          "host": [
-            "{{base_url}}/api/veiculos/1/registrar_saida/"
-          ]
+      "name": "Clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/",
+              "host": [
+                "{{base_url}}/api/clientes/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar mensalistas",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/?mensalista=true",
+              "host": [
+                "{{base_url}}/api/clientes/?mensalista=true"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Criar cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/",
+              "host": [
+                "{{base_url}}/api/clientes/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Lima\",\n  \"cpf\": \"11122233344\",\n  \"telefone\": \"99990000000\",\n  \"mensalista\": false\n}"
+            }
+          }
+        },
+        {
+          "name": "Criar cliente com CPF invalido (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/",
+              "host": [
+                "{{base_url}}/api/clientes/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nome\": \"Ana Lima\",\n  \"cpf\": \"123\",\n  \"telefone\": \"99990000000\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Detalhar cliente inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/clientes/999/",
+              "host": [
+                "{{base_url}}/api/clientes/999/"
+              ]
+            }
+          }
         }
-      }
+      ]
     },
     {
-      "name": "Resumo",
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/resumo/",
-          "host": [
-            "{{base_url}}/api/veiculos/resumo/"
-          ]
+      "name": "Veiculos",
+      "item": [
+        {
+          "name": "Listar veiculos",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/",
+              "host": [
+                "{{base_url}}/api/veiculos/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por cliente",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/?cliente=1",
+              "host": [
+                "{{base_url}}/api/veiculos/?cliente=1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por tarifa",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/?tarifa=1",
+              "host": [
+                "{{base_url}}/api/veiculos/?tarifa=1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Filtrar por vaga",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/?vaga=1",
+              "host": [
+                "{{base_url}}/api/veiculos/?vaga=1"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Listar so no patio",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/?no_patio=true",
+              "host": [
+                "{{base_url}}/api/veiculos/?no_patio=true"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Registrar entrada",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/",
+              "host": [
+                "{{base_url}}/api/veiculos/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol\",\n  \"cor\": \"Prata\",\n  \"tipo\": \"carro\",\n  \"vaga\": 1,\n  \"cliente\": 2,\n  \"tarifa\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Entrada com tarifa inexistente (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/",
+              "host": [
+                "{{base_url}}/api/veiculos/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"DEF5678\",\n  \"modelo\": \"Onix\",\n  \"cor\": \"Preto\",\n  \"tipo\": \"carro\",\n  \"tarifa\": 99\n}"
+            }
+          }
+        },
+        {
+          "name": "Entrada em vaga ocupada (400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/",
+              "host": [
+                "{{base_url}}/api/veiculos/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"DEF5678\",\n  \"modelo\": \"Onix\",\n  \"cor\": \"Preto\",\n  \"tipo\": \"carro\",\n  \"vaga\": 1,\n  \"tarifa\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Detalhar veiculo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/1/",
+              "host": [
+                "{{base_url}}/api/veiculos/1/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Detalhar inexistente (404)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/999/",
+              "host": [
+                "{{base_url}}/api/veiculos/999/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Substituir veiculo (PUT)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/1/",
+              "host": [
+                "{{base_url}}/api/veiculos/1/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"placa\": \"ABC1234\",\n  \"modelo\": \"Gol G5\",\n  \"cor\": \"Preto\",\n  \"tipo\": \"carro\",\n  \"vaga\": 1,\n  \"cliente\": 2,\n  \"tarifa\": 1\n}"
+            }
+          }
+        },
+        {
+          "name": "Trocar de vaga (PATCH)",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/1/",
+              "host": [
+                "{{base_url}}/api/veiculos/1/"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vaga\": 4\n}"
+            }
+          }
+        },
+        {
+          "name": "Registrar saida",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/1/registrar_saida/",
+              "host": [
+                "{{base_url}}/api/veiculos/1/registrar_saida/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resumo",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/resumo/",
+              "host": [
+                "{{base_url}}/api/veiculos/resumo/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Resumo com POST (405)",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/resumo/",
+              "host": [
+                "{{base_url}}/api/veiculos/resumo/"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Remover veiculo",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base_url}}/api/veiculos/1/",
+              "host": [
+                "{{base_url}}/api/veiculos/1/"
+              ]
+            }
+          }
         }
-      }
-    },
-    {
-      "name": "Resumo com POST (405)",
-      "request": {
-        "method": "POST",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/resumo/",
-          "host": [
-            "{{base_url}}/api/veiculos/resumo/"
-          ]
-        }
-      }
-    },
-    {
-      "name": "Remover veiculo",
-      "request": {
-        "method": "DELETE",
-        "header": [],
-        "url": {
-          "raw": "{{base_url}}/api/veiculos/1/",
-          "host": [
-            "{{base_url}}/api/veiculos/1/"
-          ]
-        }
-      }
+      ]
     }
   ],
   "variable": [
