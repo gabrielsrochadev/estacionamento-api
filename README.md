@@ -3,7 +3,7 @@
 Projeto Final BackEnd - Partes 1 e 2 (Desafio de Django)
 
 **Tema:** 06 - Estacionamento
-**Grupo:** 06 (feito individualmente)
+**Grupo:** 06 
 **Integrante:** Gabriel Silva da Rocha
 
 ## Problema
